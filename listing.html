@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "primary-container": "#008378",
+              "surface-variant": "#dce2f7",
+              "on-secondary-fixed": "#00201d",
+              "surface-container-highest": "#dce2f7",
+              "on-primary": "#ffffff",
+              "on-surface": "#141b2b",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed-dim": "#ffb59a",
+              "surface-container": "#e9edff",
+              "inverse-on-surface": "#edf0ff",
+              "on-primary-fixed": "#00201d",
+              "on-secondary-container": "#456b66",
+              "secondary-fixed": "#c2ebe3",
+              "tertiary-container": "#b05e3d",
+              "surface-tint": "#006a61",
+              "secondary-container": "#c2ebe3",
+              "on-secondary": "#ffffff",
+              "surface-container-low": "#f1f3ff",
+              "tertiary": "#924628",
+              "tertiary-fixed": "#ffdbce",
+              "surface-container-high": "#e1e8fd",
+              "on-tertiary-fixed": "#370e00",
+              "on-tertiary-container": "#fffbff",
+              "background": "#f9f9ff",
+              "surface": "#f9f9ff",
+              "secondary-fixed-dim": "#a6cfc8",
+              "on-tertiary-fixed-variant": "#773215",
+              "secondary": "#3f6560",
+              "on-secondary-fixed-variant": "#274d48",
+              "outline": "#6d7a77",
+              "surface-dim": "#d3daef",
+              "error": "#ba1a1a",
+              "outline-variant": "#bcc9c6",
+              "on-primary-container": "#f4fffc",
+              "on-surface-variant": "#3d4947",
+              "primary-fixed": "#89f5e7",
+              "primary-fixed-dim": "#6bd8cb",
+              "primary": "#00685f",
+              "on-primary-fixed-variant": "#005049",
+              "on-error": "#ffffff",
+              "on-background": "#141b2b",
+              "surface-bright": "#f9f9ff",
+              "inverse-surface": "#293040",
+              "inverse-primary": "#6bd8cb",
+              "surface-container-lowest": "#ffffff",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.5rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .reading-rail {
+            position: fixed;
+            left: 2rem;
+            top: 25%;
+            height: 50%;
+            width: 2px;
+            background: var(--tw-primary-fixed-dim);
+            z-index: 40;
+        }
+        .reading-rail-fill {
+            height: 30%;
+            width: 100%;
+            background: #00685f; /* primary */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm flex justify-between items-center px-8 py-4 max-w-full mx-auto">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-teal-700 hover:text-teal-600 transition-colors" data-icon="menu">menu</button>
+<span class="text-2xl font-bold tracking-tighter text-teal-900 font-headline">EDITORIAL</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-500 font-manrope font-semibold tracking-tight hover:text-teal-600 transition-colors" href="index.html">Home</a>
+<a class="text-teal-700 font-bold font-manrope tracking-tight" href="listing.html">Blog</a>
+<a class="text-slate-500 font-manrope font-semibold tracking-tight hover:text-teal-600 transition-colors" href="article.html">Article</a>
+<a class="text-slate-500 font-manrope font-semibold tracking-tight hover:text-teal-600 transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex items-center">
+<button class="material-symbols-outlined text-teal-700 hover:text-teal-600 transition-colors" data-icon="search">search</button>
+</div>
+</header>
+<!-- Reading Progress Rail (Editorial Detail) -->
+<div class="reading-rail hidden lg:block">
+<div class="reading-rail-fill"></div>
+</div>
+<main class="pt-24 pb-16 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
+<!-- Header Section with Asymmetry -->
+<section class="mb-16 lg:ml-16">
+<h1 class="text-5xl md:text-7xl font-bold font-headline text-on-surface tracking-tight leading-none mb-6">
+                Lately on <br/><span class="text-primary">The Curator</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-2xl font-body leading-relaxed">
+                Exploring the intersection of modern architecture, sustainable living, and intentional digital design through a curated lens of global aesthetics.
+            </p>
+</section>
+<!-- Categories & Tags Sidebar (Mobile Integrated / Top Layout) -->
+<section class="mb-12">
+<div class="bg-surface-container-low rounded-xl p-8 flex flex-col md:flex-row gap-8 items-start md:items-center justify-between">
+<div>
+<h3 class="text-label-md font-bold text-primary uppercase tracking-widest mb-4">Browse Topics</h3>
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2 bg-primary-container text-on-primary rounded-full font-label text-sm hover:opacity-90 transition-all">All Posts</button>
+<button class="px-6 py-2 bg-surface-container-lowest text-on-surface-variant rounded-full font-label text-sm hover:bg-surface-container-high transition-all">Architecture</button>
+<button class="px-6 py-2 bg-surface-container-lowest text-on-surface-variant rounded-full font-label text-sm hover:bg-surface-container-high transition-all">Design</button>
+<button class="px-6 py-2 bg-surface-container-lowest text-on-surface-variant rounded-full font-label text-sm hover:bg-surface-container-high transition-all">Lifestyle</button>
+</div>
+</div>
+<div class="w-full md:w-auto">
+<h3 class="text-label-md font-bold text-primary uppercase tracking-widest mb-4">Popular Tags</h3>
+<div class="flex flex-wrap gap-2">
+<span class="text-sm text-on-surface-variant hover:text-primary cursor-pointer transition-colors">#Minimalism</span>
+<span class="text-sm text-on-surface-variant px-2">•</span>
+<span class="text-sm text-on-surface-variant hover:text-primary cursor-pointer transition-colors">#SlowLiving</span>
+<span class="text-sm text-on-surface-variant px-2">•</span>
+<span class="text-sm text-on-surface-variant hover:text-primary cursor-pointer transition-colors">#Brutalism</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Post List Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+<!-- Post Card 1 -->
+<article class="flex flex-col group">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low aspect-[4/5] mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="clean minimal interior with a single designer chair and large window with soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5oShT3bbMSDx6nOqmkPfosLGbO-bgOIoH2LQYP6_f66sy-pmkyGieJA-pcXRK2x-RSmKefbWyadu7WRnoTmi14cUYPEhn4AluzaxXSdUV2EHXPPeWGDVjlkw5Abx9VmuDTd88INAVOpMTnSkjfx1Hhlyv1lDCpYGfhAXtctJSiUi5VaK5MgAwUrZidm-NotHSFVIdd-jeH55v_QhPzsg20RYDVgH2rmo-KZBhU8btVewGrMjrlog_-J8fuaXoJExqD2w3VRtOFic"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur-md px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest text-primary">Architecture</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-3">
+<span class="text-[10px] font-bold text-tertiary uppercase tracking-widest">Special Edition</span>
+</div>
+<h2 class="text-2xl font-bold font-headline text-on-surface leading-tight mb-4 group-hover:text-primary transition-colors">The Poetics of Concrete: Beyond Brutalism</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6 line-clamp-3">
+                    Exploring how modern architects are rethinking raw materials to create warmth in spaces previously considered cold and uninviting.
+                </p>
+<div class="mt-auto flex items-center justify-between pt-6 border-t border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a professional male architect in black shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDzPxIhysKD-Wxu1bctJO-qqP5S9oz_qOhUuk9iWH7VVCWsv0aDAOy0Pm0KLUK6YBnM0MyMImrFS_iffofCZ0MPHuBW5lAZFXKoYbg_gAizmMNoZeZa1lA0JfmY03Vhvh_kgUiDjzrG5rtRGsV3YxB01tQtOLDXOvv3nqZY7k2-fufovPsu9AGurpQPbOXlFJvlbgSROtuITkIJf7KyKSuvXBzClb4Sij-9gPwZkRj8e4avchxotAeitCgx0tPtX4o2uVfN5qd3hg"/>
+</div>
+<span class="text-xs font-semibold text-on-surface">Julian Voss</span>
+</div>
+<time class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Oct 24, 2024</time>
+</div>
+</article>
+<!-- Post Card 2 -->
+<article class="flex flex-col group md:mt-12">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low aspect-[4/5] mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="close up of a modern sleek lamp on a marble desk with minimal stationary and deep shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm6_t2oG9F32XtNJjDQLGDsbLWkM4SvNr__f7OmYxY2VfOurVo2ZuFJrZh77Rr0ALSqh9SCKYfJdSoJU8VS4rGIED-3znNwDuAnbGOWLPrVDFxrpYSkCrXocY-cJWM0A4XSiPjZYuPu0ElsgfGCH6lxiOJDIlJhAzl8zBCRlc7Ddu7G7jxUI6GPIJhGNU5-SRs3W4CrUcb2riBcAeSjHiUp4HqJVRXCSdXPcTYIAvPQ5gy45eizqKF6JZ8eFjiyNus2gc8DYJHHIU"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur-md px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest text-primary">Design</span>
+</div>
+</div>
+<h2 class="text-2xl font-bold font-headline text-on-surface leading-tight mb-4 group-hover:text-primary transition-colors">Lighting as Art: Sculpting the Digital Workspace</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6 line-clamp-3">
+                    Why the right illumination is more than functional—it's the primary driver of creative focus and mental clarity in the home office.
+                </p>
+<div class="mt-auto flex items-center justify-between pt-6 border-t border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a creative female designer with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe1RxJ13sjIdzA21NrS1dkSFO_LDZB7XXYws_l29TGL8hqbVFzr8zJ6bUUwQ2bicdPN0tMpc9vfmUh92Me48QBDG_VWRTul0w97r-5TFkEq266DWA0y0SAOMON1B8tA_jUQEBcrWvpL6b6wCsWy5BDroeMUS9cgsGVbO2s0SKq_-l4CEDyX-Tw2sHDjq1aAZvDe2SSWE1CbjQi9KXewEPGqGazkpGtDRSstm2lHzLc_OUy3UHXqxp0TJNpl4xHBFHysk-bNBTPOuE"/>
+</div>
+<span class="text-xs font-semibold text-on-surface">Elena Rossi</span>
+</div>
+<time class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Oct 21, 2024</time>
+</div>
+</article>
+<!-- Post Card 3 -->
+<article class="flex flex-col group">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low aspect-[4/5] mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="misty mountain range at sunrise with a single modern glass cabin perched on the edge" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC99JY108lcWRBizD0MBzfqJ1ighO7SHwz2m11ZQedxetUouO2jKpX2bNVdpKtniBvoD1jMTgVAr4BHkaRb193nirqoSF-X-_WcsUEv_jXSTgmmy3_v04u5Hyqx_siVKovK4C8iQmlYDJgx_jaR-cGxuvPvLMjkVGCZKOHPptvBVQeK1g5_T4cQ4-hsQGnF0Q2x4AbyClbRLTL8CmlnXuC0Or4L0x3tIBP1wpPEN4KaXw-KxUhx4DKPJHSVE_n7oNd-Ow-5MVfvPN0"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur-md px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest text-primary">Lifestyle</span>
+</div>
+</div>
+<h2 class="text-2xl font-bold font-headline text-on-surface leading-tight mb-4 group-hover:text-primary transition-colors">The Solitude Study: Finding Peace in Remote Living</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6 line-clamp-3">
+                    A deep dive into the psychological benefits of off-grid living and the technologies making it possible for modern professionals.
+                </p>
+<div class="mt-auto flex items-center justify-between pt-6 border-t border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a male writer in a turtleneck sweater" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA212NA9bKabiFq2KWIhjXqB7ElprG5HhFSBamm5uJhYYpc6z2PLXqN2PiMCX8wwE0ni__Dv3hMR53174aKVEhGzQDwqAk0oP-tKtjXQ_x7UIW9sD6LadetKUaDRxjalheYd-JQN6BNCHAtv8xa02cdf1PNWYtwQBhii5kJj6pJqNK2SXanEpO1a9LYjgLkSExGyptYGX37ovJiToHpfx88HMtV92Wfcx7HozeA6lNuJX_-djtCmOgcDOcgtApbqJdoowGv09X-NjI"/>
+</div>
+<span class="text-xs font-semibold text-on-surface">Marcus Thorne</span>
+</div>
+<time class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Oct 18, 2024</time>
+</div>
+</article>
+<!-- Post Card 4 -->
+<article class="flex flex-col group md:mt-[-3rem]">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low aspect-[4/5] mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="empty minimalist living room with beige tones and a stack of art books on a low wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmaEOXhvmuND41MK1RIfNGLHrQALNFJJINqpHaQSN65Wb2UYjJC4ImSr0XDcf6th9gUmfOLckZDDMFF-dKwHI_XSzmBvlb5aFa_i9gljwNds17dLo0qIKdOOAJFZVJbrcU4g5VWXe60jnHlcUgbWlekyIXB7e6r3H9hhP6qYHtuJghO_a9yrPkckG2hEmuo72iw-UhLBpdtZahSGL8ksgPmL2qVteL2QtUfp2TZWXgM2oTX-pzuwAOhA7wBzi-RT_ARBCkbDPl3no"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur-md px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest text-primary">Design</span>
+</div>
+</div>
+<h2 class="text-2xl font-bold font-headline text-on-surface leading-tight mb-4 group-hover:text-primary transition-colors">The Luxury of Less: Reclaiming Our Environments</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6 line-clamp-3">
+                    How intentional curation of our physical spaces impacts long-term cognitive load and happiness in an overstimulated world.
+                </p>
+<div class="mt-auto flex items-center justify-between pt-6 border-t border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="portrait of a creative female designer with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXZAqBTMk4HSyGLR_2w4oZ6HP-8oIWVImZTR3K0zoCskFiUgp4yqcrVvsV7t5W7nFjEZPNOnHjreEegpUNVpuZpNxfaXXp1r8xl4RUGHsf7g9evXusMhZVu7j98wtwkYqGjZEmJcAsV1oTdFa3FE9gJ9H23xCj3pkrpjP7RY_YuuxwTm2ztkO7OJUcmy6kM_JVVw_p6ppWV2MZiHl9c0J5e_LB-jprFoQERPdtY0kH9ehFw_IZpmT_kfXBLSOHjO4533zOUgy3yTs"/>
+</div>
+<span class="text-xs font-semibold text-on-surface">Elena Rossi</span>
+</div>
+<time class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Oct 15, 2024</time>
+</div>
+</article>
+</div>
+<!-- Pagination / Infinite Scroll -->
+<div class="mt-20 flex justify-center">
+<button class="group relative px-12 py-4 bg-primary text-on-primary rounded-lg font-bold overflow-hidden shadow-lg hover:shadow-xl transition-all">
+<span class="relative z-10">LOAD MORE POSTS</span>
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</button>
+</div>
+</main>
+<!-- Navigation Drawer (Hidden by default, structure provided) -->
+<aside class="fixed inset-y-0 left-0 w-80 z-[60] flex flex-col p-6 bg-slate-50 shadow-2xl -translate-x-full transition-transform duration-300">
+<div class="flex items-center justify-between mb-12">
+<span class="text-teal-800 font-bold font-manrope text-xl">Menu</span>
+<button class="material-symbols-outlined text-slate-500" data-icon="close">close</button>
+</div>
+<nav class="space-y-4">
+<a class="flex items-center gap-4 p-4 text-slate-500 hover:bg-slate-100 rounded-lg transition-all font-manrope text-lg" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span> Home
+            </a>
+<a class="flex items-center gap-4 p-4 text-teal-700 bg-teal-50 rounded-lg transition-all font-manrope text-lg font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="article">article</span> Blog
+            </a>
+<a class="flex items-center gap-4 p-4 text-slate-500 hover:bg-slate-100 rounded-lg transition-all font-manrope text-lg" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span> Contact
+            </a>
+</nav>
+</aside>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200/50 bg-slate-100 flex flex-col md:flex-row justify-between items-center px-12 py-16 gap-8">
+<div class="flex flex-col gap-4 items-center md:items-start">
+<span class="text-lg font-bold text-slate-900 tracking-tighter uppercase font-headline">Editorial Minimalist</span>
+<p class="text-slate-500 text-sm font-body max-w-xs text-center md:text-left">
+                Curating the world's most thoughtful designs and architectural marvels.
+            </p>
+</div>
+<div class="flex gap-8">
+<a class="text-slate-500 hover:text-teal-700 text-sm font-label transition-all" href="index.html">Home</a>
+<a class="text-teal-600 underline text-sm font-label transition-all" href="listing.html">Blog</a>
+<a class="text-slate-500 hover:text-teal-700 text-sm font-label transition-all" href="article.html">Article</a>
+<a class="text-slate-500 hover:text-teal-700 text-sm font-label transition-all" href="#">About</a>
+<a class="text-slate-500 hover:text-teal-700 text-sm font-label transition-all" href="#">Contact</a>
+</div>
+<div class="flex flex-col items-center md:items-end gap-2">
+<span class="text-slate-400 text-[10px] font-bold uppercase tracking-widest">© 2024 Editorial Minimalist. All rights reserved.</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary transition-colors" data-icon="language">language</span>
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary transition-colors" data-icon="share">share</span>
+</div>
+</div>
+</footer>
+</body></html>
